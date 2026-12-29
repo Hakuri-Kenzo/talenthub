@@ -82,11 +82,13 @@ test("the same person cannot apply twice", async ({ page }) => {
 });
 
 test("recruiters can drag, post, close and delete", async ({ page, isMobile }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  // Tall enough to show the whole board, so nothing scrolls between press and drop.
+  if (!isMobile) await page.setViewportSize({ width: 1280, height: 1200 });
   await page.goto("/recruiter/");
   if (!isMobile) {
     await page.getByRole("button", { name: /Tomas Vrba/ }).dragTo(page.getByRole("region", { name: "Screening:" }));
     await expect(page.getByRole("region", { name: "Screening:" }).getByRole("button", { name: /Tomas Vrba/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Tomas Vrba/ })).not.toHaveClass(/opacity-40/);
   }
   await page.getByRole("tab", { name: /Jobs/ }).click();
   await page.getByRole("button", { name: "Post a job" }).click();

@@ -2,7 +2,7 @@
 
 A job marketplace where every listing shows its pay. Candidates search, apply with one profile and follow each application. Recruiters run hiring from a drag-and-drop board.
 
-**Live demo:** LIVE_URL
+**Live demo:** https://talenthub-iota.vercel.app
 
 This is a portfolio project. The companies, jobs and people are fictional, and applications are not sent to anyone.
 
